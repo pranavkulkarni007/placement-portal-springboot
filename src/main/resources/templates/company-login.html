@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<title>Company Login</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f5f5f5;
+}
+
+.container{
+    width:350px;
+    margin:100px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+}
+
+h2{
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    margin-bottom:20px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:green;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.error{
+    color:red;
+    text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Company Login</h2>
+
+<form th:action="@{/company/login}" method="post">
+
+    Email
+
+    <input type="email"
+           name="email"
+           required>
+
+    Password
+
+    <input type="password"
+           name="password"
+           required>
+
+    <button type="submit">
+
+        Login
+
+    </button>
+
+</form>
+
+<p class="error" th:text="${error}"></p>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Company Registration</title>
+</head>
+
+<body>
+
+<h1>Company Registration</h1>
+
+<form th:action="@{/company/register}" th:object="${company}" method="post">
+
+    <input type="hidden" th:field="*{id}">
+
+    Company Name <br>
+    <input type="text" th:field="*{companyName}">
+    <br><br>
+
+    Location <br>
+    <input type="text" th:field="*{location}">
+    <br><br>
+
+    Package Offered (LPA) <br>
+    <input type="number" step="0.01" th:field="*{packageOffered}">
+    <br><br>
+
+    Eligibility CGPA <br>
+    <input type="number" step="0.01" th:field="*{eligibilityCgpa}">
+    <br><br>
+
+    Description <br>
+    <textarea th:field="*{description}"></textarea>
+    <br><br>
+
+    <button type="submit">Save Company</button>
+
+</form>
+
+</body>
+</html>

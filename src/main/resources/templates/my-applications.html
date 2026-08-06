@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>My Applications</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    background:#f4f6f9;
+}
+
+.card{
+    border:none;
+    border-radius:15px;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+table th{
+    white-space:nowrap;
+}
+
+table td{
+    vertical-align:middle;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+
+<div class="container-fluid px-4">
+
+<a class="navbar-brand fw-bold">
+📋 My Applications
+</a>
+
+<a href="/dashboard" class="btn btn-light">
+Dashboard
+</a>
+
+</div>
+
+</nav>
+
+<div class="container-fluid mt-4 px-4">
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+<h2 class="text-primary">
+My Applied Jobs
+</h2>
+
+<span class="badge bg-success fs-6">
+Total Applications :
+<span th:text="${#lists.size(applications)}"></span>
+</span>
+
+</div>
+
+<div class="card shadow-lg">
+
+<div class="table-responsive">
+
+<table class="table table-striped table-hover table-bordered align-middle text-center mb-0">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>Application ID</th>
+<th>Job Title</th>
+<th>Location</th>
+<th>Salary (LPA)</th>
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr th:if="${#lists.isEmpty(applications)}">
+
+<td colspan="5" class="text-danger fw-bold">
+No Applications Found
+</td>
+
+</tr>
+
+<tr th:each="app : ${applications}">
+
+<td th:text="${app.id}"></td>
+
+<td th:text="${app.job.jobTitle}"></td>
+
+<td th:text="${app.job.location}"></td>
+
+<td>
+<span th:text="${app.job.salary}"></span> LPA
+</td>
+
+<td>
+
+<span class="badge bg-warning text-dark"
+      th:if="${app.status=='Applied'}"
+      th:text="${app.status}">
+</span>
+
+<span class="badge bg-success"
+      th:if="${app.status=='Selected'}"
+      th:text="${app.status}">
+</span>
+
+<span class="badge bg-danger"
+      th:if="${app.status=='Rejected'}"
+      th:text="${app.status}">
+</span>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

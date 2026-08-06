@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>All Students</title>
+
+<style>
+
+table{
+    border-collapse: collapse;
+    width:80%;
+    margin:auto;
+}
+
+th,td{
+    border:1px solid black;
+    padding:10px;
+    text-align:center;
+}
+
+h1{
+    text-align:center;
+}
+
+th{
+    background-color:#4CAF50;
+    color:white;
+}
+
+</style>
+
+</head>
+<body>
+
+<h1>Registered Students</h1>
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Full Name</th>
+    <th>Email</th>
+    <th>Phone</th>
+    <th>College</th>
+    <th>Branch</th>
+    <th>CGPA</th>
+    <th>Action</th>
+</tr>
+
+<tr th:each="student : ${students}">
+
+    <td th:text="${student.id}"></td>
+    <td th:text="${student.fullName}"></td>
+    <td th:text="${student.email}"></td>
+    <td th:text="${student.phone}"></td>
+    <td th:text="${student.college}"></td>
+    <td th:text="${student.branch}"></td>
+    <td th:text="${student.cgpa}"></td>
+
+    <td>
+    <a th:href="@{/edit/{id}(id=${student.id})}">Edit</a>
+
+    |
+
+    <a th:href="@{/delete/{id}(id=${student.id})}"
+       onclick="return confirm('Are you sure?')">
+       Delete
+    </a>
+</td>
+
+</tr>
+
+</table>
+
+</body>
+</html>

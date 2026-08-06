@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Companies</title>
+
+<style>
+
+table{
+    border-collapse:collapse;
+    width:90%;
+    margin:auto;
+}
+
+th,td{
+    border:1px solid black;
+    padding:10px;
+    text-align:center;
+}
+
+th{
+    background-color:#4CAF50;
+    color:white;
+}
+
+h1{
+    text-align:center;
+}
+
+</style>
+
+</head>
+<body>
+
+<h1>Registered Companies</h1>
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Company Name</th>
+    <th>Location</th>
+    <th>Package</th>
+    <th>Eligibility CGPA</th>
+    <th>Description</th>
+    <th>Action</th>
+</tr>
+
+<tr th:each="company : ${companies}">
+
+    <td th:text="${company.id}"></td>
+    <td th:text="${company.companyName}"></td>
+    <td th:text="${company.location}"></td>
+    <td th:text="${company.packageOffered}"></td>
+    <td th:text="${company.eligibilityCgpa}"></td>
+    <td th:text="${company.description}"></td>
+
+    <td>
+
+        <a th:href="@{/company/edit/{id}(id=${company.id})}">
+            Edit
+        </a>
+
+        |
+
+        <a th:href="@{/company/delete/{id}(id=${company.id})}"
+           onclick="return confirm('Are you sure?')">
+            Delete
+        </a>
+
+    </td>
+
+</tr>
+
+</table>
+
+</body>
+</html>
